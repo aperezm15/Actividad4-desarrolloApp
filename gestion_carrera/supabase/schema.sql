@@ -63,3 +63,16 @@ create policy "usuarios: ver el propio"
   on public.usuarios for select to authenticated using (auth.uid() = id);
 create policy "usuarios: actualizar el propio"
   on public.usuarios for update to authenticated using (auth.uid() = id);
+
+-- Devuelve el email de un username (permite login por username)
+create or replace function public.email_por_username(p_username text)
+returns text
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select email from public.usuarios where username = p_username limit 1;
+$$;
+
+grant execute on function public.email_por_username(text) to anon, authenticated;
