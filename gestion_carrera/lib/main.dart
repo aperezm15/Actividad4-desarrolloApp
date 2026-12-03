@@ -47,8 +47,9 @@ Future<void> main() async {
           ),
         ),
       ],
-    )
-  )
+      child: const MyApp(), // <- esta línea faltaba
+    ),
+  );
 }
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
