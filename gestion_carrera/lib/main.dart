@@ -11,27 +11,45 @@ import 'features/auth/infrastructure/supabase_auth_repository.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/home_page.dart';
 import 'features/auth/presentation/login_page.dart';
+import 'features/usuarios/application/actualizar_usuario.dart';
+import 'features/usuarios/application/eliminar_usuario.dart';
+import 'features/usuarios/application/listar_usuarios.dart';
+import 'features/usuarios/infrastructure/supabase_usuario_repository.dart';
+import 'features/usuarios/presentation/usuarios_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SupabaseConfig.initialize();
 
   // Composición: puerto -> adaptador
-  final authRepo = SupabaseAuthRepository(Supabase.instance.client);
+  final client = Supabase.instance.client;
+  final authRepo = SupabaseAuthRepository(client);
+  final usuarioRepo = SupabaseUsuarioRepository(client);
+  final registrar = RegistrarUsuario(authRepo);
 
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => AuthController(
-        RegistrarUsuario(authRepo),
-        IniciarSesion(authRepo),
-        CerrarSesion(authRepo),
-        ObtenerSesionActual(authRepo),
-      )..cargarSesion(),
-      child: const MyApp(),
-    ),
-  );
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => AuthController(
+            registrar,
+            IniciarSesion(authRepo),
+            CerrarSesion(authRepo),
+            ObtenerSesionActual(authRepo),
+          )..cargarSesion(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => UsuariosController(
+            ListarUsuarios(usuarioRepo),
+            registrar,
+            ActualizarUsuario(usuarioRepo),
+            EliminarUsuario(usuarioRepo),
+          ),
+        ),
+      ],
+    )
+  )
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
