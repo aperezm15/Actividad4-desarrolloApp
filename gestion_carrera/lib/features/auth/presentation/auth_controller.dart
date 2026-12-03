@@ -43,7 +43,7 @@ class AuthController extends ChangeNotifier {
     required String password,
   }) {
     return _ejecutar(() async {
-      usuario = await _registrar(
+      await _registrar(
         username: username,
         nombre: nombre,
         email: email,

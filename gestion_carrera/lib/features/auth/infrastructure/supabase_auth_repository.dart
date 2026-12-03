@@ -25,6 +25,8 @@ class SupabaseAuthRepository implements AuthRepository {
       );
       final user = res.user;
       if (user == null) throw const Failure('No se pudo crear el usuario');
+
+      if (res.session != null) await _client.auth.signOut();
       return Usuario(
         id: user.id,
         username: username,

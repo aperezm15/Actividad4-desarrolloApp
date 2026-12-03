@@ -84,14 +84,32 @@ class _RegistroPageState extends State<RegistroPage> {
     );
   }
 
-  Future<void> _registrar() async {
+    Future<void> _registrar() async {
     final ok = await context.read<AuthController>().registrar(
           username: _username.text,
           nombre: _nombre.text,
           email: _email.text,
           password: _password.text,
         );
-    // Al registrarse queda con sesión iniciada: volvemos y AuthGate muestra Home
-    if (ok && mounted) Navigator.pop(context);
+    if (!ok || !mounted) return;
+
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        icon: const Icon(Icons.mark_email_read, size: 48),
+        title: const Text('Usuario registrado'),
+        content: const Text(
+            'Se ha enviado un correo de activación. Revisa tu bandeja de entrada.'),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Aceptar'),
+          ),
+        ],
+      ),
+    );
+
+    if (mounted) Navigator.pop(context); // vuelve al Login
   }
 }
