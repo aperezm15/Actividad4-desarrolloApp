@@ -76,3 +76,36 @@ as $$
 $$;
 
 grant execute on function public.email_por_username(text) to anon, authenticated;
+
+-- ===== Fase 3: CRUD de usuarios =====
+
+-- Ahora cualquier usuario autenticado puede ver y editar perfiles
+drop policy if exists "usuarios: ver el propio" on public.usuarios;
+drop policy if exists "usuarios: actualizar el propio" on public.usuarios;
+
+create policy "usuarios: autenticados leen"
+  on public.usuarios for select to authenticated using (true);
+
+create policy "usuarios: autenticados actualizan"
+  on public.usuarios for update to authenticated using (true) with check (true);
+
+-- Elimina la cuenta de Auth (la fila de usuarios cae por cascade)
+create or replace function public.eliminar_usuario(p_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Debes iniciar sesión';
+  end if;
+  if p_id = auth.uid() then
+    raise exception 'No puedes eliminar tu propio usuario';
+  end if;
+  delete from auth.users where id = p_id;
+end;
+$$;
+
+revoke all on function public.eliminar_usuario(uuid) from public, anon;
+grant execute on function public.eliminar_usuario(uuid) to authenticated;
