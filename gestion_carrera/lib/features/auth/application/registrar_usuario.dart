@@ -7,7 +7,7 @@ class RegistrarUsuario {
   RegistrarUsuario(this._repo);
 
   static final _emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-  static final _usernameRegex = RegExp(r'^[a-zA-Z0-9_]{3,20}$');
+  static final usernameRegex = RegExp(r'^[a-zA-Z0-9_]{3,20}$');
 
   Future<Usuario> call({
     required String username,
@@ -15,7 +15,7 @@ class RegistrarUsuario {
     required String email,
     required String password,
   }) async {
-    if (!_usernameRegex.hasMatch(username.trim())) {
+    if (!usernameRegex.hasMatch(username.trim())) {
       throw const Failure(
           'El usuario debe tener 3-20 caracteres (letras, números o _)');
     }
