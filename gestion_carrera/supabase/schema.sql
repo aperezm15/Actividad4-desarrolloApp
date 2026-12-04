@@ -109,3 +109,75 @@ $$;
 
 revoke all on function public.eliminar_usuario(uuid) from public, anon;
 grant execute on function public.eliminar_usuario(uuid) to authenticated;
+
+-- ===== Fase 5: reportes parametrizados =====
+
+-- Reporte 1: carreras por universidad y rango de valor de semestre
+create or replace function public.reporte_carreras_por_universidad(
+  p_universidad text default null,
+  p_valor_min numeric default 0,
+  p_valor_max numeric default null
+)
+returns table (
+  id bigint,
+  nombre text,
+  universidad text,
+  nivel_formacion text,
+  num_semestres int,
+  valor_semestre numeric,
+  costo_total numeric,
+  es_acreditada boolean
+)
+language sql
+stable
+security invoker
+set search_path = public
+as $$
+  select c.id, c.nombre, c.universidad, c.nivel_formacion, c.num_semestres,
+         c.valor_semestre,
+         c.valor_semestre * c.num_semestres as costo_total,
+         c.es_acreditada
+  from public.carreras c
+  where (p_universidad is null or c.universidad ilike '%' || p_universidad || '%')
+    and c.valor_semestre >= coalesce(p_valor_min, 0)
+    and (p_valor_max is null or c.valor_semestre <= p_valor_max)
+  order by c.valor_semestre desc, c.nombre;
+$$;
+
+-- Reporte 2: resumen por universidad, filtrado por nivel y acreditación
+create or replace function public.reporte_resumen_por_universidad(
+  p_nivel text default null,
+  p_acreditada boolean default null
+)
+returns table (
+  universidad text,
+  total_carreras bigint,
+  promedio_valor_semestre numeric,
+  valor_minimo numeric,
+  valor_maximo numeric,
+  promedio_creditos numeric
+)
+language sql
+stable
+security invoker
+set search_path = public
+as $$
+  select c.universidad,
+         count(*) as total_carreras,
+         round(avg(c.valor_semestre), 0) as promedio_valor_semestre,
+         min(c.valor_semestre) as valor_minimo,
+         max(c.valor_semestre) as valor_maximo,
+         round(avg(c.num_creditos), 1) as promedio_creditos
+  from public.carreras c
+  where (p_nivel is null or c.nivel_formacion = p_nivel)
+    and (p_acreditada is null or c.es_acreditada = p_acreditada)
+  group by c.universidad
+  order by count(*) desc, c.universidad;
+$$;
+
+-- Solo usuarios autenticados
+revoke all on function public.reporte_carreras_por_universidad(text, numeric, numeric) from public, anon;
+grant execute on function public.reporte_carreras_por_universidad(text, numeric, numeric) to authenticated;
+
+revoke all on function public.reporte_resumen_por_universidad(text, boolean) from public, anon;
+grant execute on function public.reporte_resumen_por_universidad(text, boolean) to authenticated;
