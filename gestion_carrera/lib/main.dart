@@ -11,6 +11,12 @@ import 'features/auth/infrastructure/supabase_auth_repository.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/home_page.dart';
 import 'features/auth/presentation/login_page.dart';
+import 'features/carreras/application/actualizar_carrera.dart';
+import 'features/carreras/application/crear_carrera.dart';
+import 'features/carreras/application/eliminar_carrera.dart';
+import 'features/carreras/application/listar_carreras.dart';
+import 'features/carreras/infrastructure/supabase_carrera_repository.dart';
+import 'features/carreras/presentation/carreras_controller.dart';
 import 'features/usuarios/application/actualizar_usuario.dart';
 import 'features/usuarios/application/eliminar_usuario.dart';
 import 'features/usuarios/application/listar_usuarios.dart';
@@ -25,6 +31,7 @@ Future<void> main() async {
   final client = Supabase.instance.client;
   final authRepo = SupabaseAuthRepository(client);
   final usuarioRepo = SupabaseUsuarioRepository(client);
+  final carreraRepo = SupabaseCarreraRepository(client);
   final registrar = RegistrarUsuario(authRepo);
 
   runApp(
@@ -46,11 +53,20 @@ Future<void> main() async {
             EliminarUsuario(usuarioRepo),
           ),
         ),
+        ChangeNotifierProvider(
+          create: (_) => CarrerasController(
+            ListarCarreras(carreraRepo),
+            CrearCarrera(carreraRepo),
+            ActualizarCarrera(carreraRepo),
+            EliminarCarrera(carreraRepo),
+          ),
+        ),
       ],
-      child: const MyApp(), // <- esta línea faltaba
+      child: const MyApp(),
     ),
   );
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 

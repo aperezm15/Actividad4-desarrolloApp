@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../carreras/presentation/carreras_page.dart';
 import '../../usuarios/presentation/usuarios_page.dart';
 import 'auth_controller.dart';
 
@@ -37,6 +38,18 @@ class HomePage extends StatelessWidget {
                 const SizedBox(height: 24),
                 Card(
                   child: ListTile(
+                    leading: const Icon(Icons.school),
+                    title: const Text('Carreras'),
+                    subtitle: const Text('Consultar, crear, editar y eliminar'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const CarrerasPage()),
+                    ),
+                  ),
+                ),
+                Card(
+                  child: ListTile(
                     leading: const Icon(Icons.people),
                     title: const Text('Usuarios'),
                     subtitle: const Text('Crear, editar y eliminar usuarios'),
@@ -50,9 +63,9 @@ class HomePage extends StatelessWidget {
                 const Card(
                   child: ListTile(
                     enabled: false,
-                    leading: Icon(Icons.school),
-                    title: Text('Carreras'),
-                    subtitle: Text('Próximamente (Fase 4)'),
+                    leading: Icon(Icons.assessment),
+                    title: Text('Reportes'),
+                    subtitle: Text('Próximamente (Fase 5)'),
                   ),
                 ),
               ],
