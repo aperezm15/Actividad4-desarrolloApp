@@ -50,16 +50,20 @@ class SupabaseAuthRepository implements AuthRepository {
     try {
       var email = identificador;
       if (!identificador.contains('@')) {
-        final res = await _client
-            .rpc('email_por_username', params: {'p_username': identificador});
+        final res = await _client.rpc(
+          'email_por_username',
+          params: {'p_username': identificador},
+        );
         if (res == null) {
           throw const Failure('Usuario o contraseña incorrectos');
         }
         email = res as String;
       }
 
-      final auth = await _client.auth
-          .signInWithPassword(email: email, password: password);
+      final auth = await _client.auth.signInWithPassword(
+        email: email,
+        password: password,
+      );
       final user = auth.user;
       if (user == null) throw const Failure('No se pudo iniciar sesión');
       return await _cargarPerfil(user.id);
@@ -87,8 +91,7 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   Future<Usuario> _cargarPerfil(String id) async {
-    final data =
-        await _client.from('usuarios').select().eq('id', id).single();
+    final data = await _client.from('usuarios').select().eq('id', id).single();
     return Usuario(
       id: data['id'] as String,
       username: data['username'] as String,

@@ -30,13 +30,13 @@ class _ReporteResumenTabState extends State<ReporteResumenTab>
 
   void _generar() {
     context.read<ReportesController>().generarResumen(
-          nivel: _nivel == _todos ? null : _nivel,
-          acreditada: switch (_acreditacion) {
-            'Acreditadas' => true,
-            'No acreditadas' => false,
-            _ => null,
-          },
-        );
+      nivel: _nivel == _todos ? null : _nivel,
+      acreditada: switch (_acreditacion) {
+        'Acreditadas' => true,
+        'No acreditadas' => false,
+        _ => null,
+      },
+    );
   }
 
   @override
@@ -57,9 +57,10 @@ class _ReporteResumenTabState extends State<ReporteResumenTab>
                 labelText: 'Nivel de formación',
                 border: OutlineInputBorder(),
               ),
-              items: [_todos, ...nivelesFormacion]
-                  .map((n) => DropdownMenuItem(value: n, child: Text(n)))
-                  .toList(),
+              items: [
+                _todos,
+                ...nivelesFormacion,
+              ].map((n) => DropdownMenuItem(value: n, child: Text(n))).toList(),
               onChanged: (v) => setState(() => _nivel = v ?? _todos),
             ),
             const SizedBox(height: 16),
@@ -81,14 +82,17 @@ class _ReporteResumenTabState extends State<ReporteResumenTab>
                   ? const SizedBox(
                       height: 18,
                       width: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2))
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : const Icon(Icons.bar_chart),
               label: const Text('Generar reporte'),
             ),
             if (c.errorResumen != null) ...[
               const SizedBox(height: 12),
-              Text(c.errorResumen!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              Text(
+                c.errorResumen!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ],
             if (c.resumenGenerado) ...[
               const SizedBox(height: 24),
@@ -107,16 +111,22 @@ class _ReporteResumenTabState extends State<ReporteResumenTab>
                       DataColumn(label: Text('Créditos prom.'), numeric: true),
                     ],
                     rows: c.filasResumen
-                        .map((r) => DataRow(cells: [
+                        .map(
+                          (r) => DataRow(
+                            cells: [
                               DataCell(Text(r.universidad)),
                               DataCell(Text('${r.totalCarreras}')),
                               DataCell(
-                                  Text(formatoPesos(r.promedioValorSemestre))),
+                                Text(formatoPesos(r.promedioValorSemestre)),
+                              ),
                               DataCell(Text(formatoPesos(r.valorMinimo))),
                               DataCell(Text(formatoPesos(r.valorMaximo))),
                               DataCell(
-                                  Text(r.promedioCreditos.toStringAsFixed(1))),
-                            ]))
+                                Text(r.promedioCreditos.toStringAsFixed(1)),
+                              ),
+                            ],
+                          ),
+                        )
                         .toList(),
                   ),
                 ),

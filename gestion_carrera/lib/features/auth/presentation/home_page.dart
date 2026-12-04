@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../reportes/presentation/reportes_page.dart';
 
 import '../../carreras/presentation/carreras_page.dart';
@@ -32,8 +33,10 @@ class HomePage extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Bienvenido, ${usuario.nombre}',
-                    style: Theme.of(context).textTheme.headlineSmall),
+                Text(
+                  'Bienvenido, ${usuario.nombre}',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
                 const SizedBox(height: 8),
                 Text('@${usuario.username} · ${usuario.email}'),
                 const SizedBox(height: 24),
@@ -70,8 +73,8 @@ class HomePage extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const ReportesPage()),
+                    ),
                   ),
-                ),
                 ),
               ],
             ),

@@ -36,15 +36,18 @@ class _UsuariosPageState extends State<UsuariosPage> {
       builder: (ctx) => AlertDialog(
         title: const Text('Eliminar usuario'),
         content: Text(
-            '¿Seguro que deseas eliminar a ${u.nombre} (@${u.username})? '
-            'Esta acción no se puede deshacer.'),
+          '¿Seguro que deseas eliminar a ${u.nombre} (@${u.username})? '
+          'Esta acción no se puede deshacer.',
+        ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancelar')),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Eliminar')),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Eliminar'),
+          ),
         ],
       ),
     );
@@ -53,9 +56,13 @@ class _UsuariosPageState extends State<UsuariosPage> {
     final c = context.read<UsuariosController>();
     final ok = await c.eliminar(id: u.id, idSesionActual: miId);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(ok ? 'Usuario eliminado' : (c.error ?? 'No se pudo eliminar')),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok ? 'Usuario eliminado' : (c.error ?? 'No se pudo eliminar'),
+        ),
+      ),
+    );
   }
 
   @override
@@ -91,7 +98,8 @@ class _UsuariosPageState extends State<UsuariosPage> {
             return ListTile(
               leading: CircleAvatar(
                 child: Text(
-                    u.nombre.isNotEmpty ? u.nombre[0].toUpperCase() : '?'),
+                  u.nombre.isNotEmpty ? u.nombre[0].toUpperCase() : '?',
+                ),
               ),
               title: Text(soyYo ? '${u.nombre} (tú)' : u.nombre),
               subtitle: Text('@${u.username} · ${u.email}'),
@@ -106,8 +114,9 @@ class _UsuariosPageState extends State<UsuariosPage> {
                   IconButton(
                     tooltip: 'Eliminar',
                     icon: const Icon(Icons.delete),
-                    onPressed:
-                        soyYo || miId == null ? null : () => _eliminar(u, miId),
+                    onPressed: soyYo || miId == null
+                        ? null
+                        : () => _eliminar(u, miId),
                   ),
                 ],
               ),

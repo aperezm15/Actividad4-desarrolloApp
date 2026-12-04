@@ -10,35 +10,35 @@ class SupabaseCarreraRepository implements CarreraRepository {
 
   @override
   Future<List<Carrera>> listar() => _proteger(() async {
-        final data = await _client.from('carreras').select().order('nombre');
-        return data.map<Carrera>(_aEntidad).toList();
-      });
+    final data = await _client.from('carreras').select().order('nombre');
+    return data.map<Carrera>(_aEntidad).toList();
+  });
 
   @override
   Future<Carrera> crear(Carrera carrera) => _proteger(() async {
-        final data = await _client
-            .from('carreras')
-            .insert(_aMapa(carrera)) // sin id: lo genera la base de datos
-            .select()
-            .single();
-        return _aEntidad(data);
-      });
+    final data = await _client
+        .from('carreras')
+        .insert(_aMapa(carrera)) // sin id: lo genera la base de datos
+        .select()
+        .single();
+    return _aEntidad(data);
+  });
 
   @override
   Future<Carrera> actualizar(Carrera carrera) => _proteger(() async {
-        final data = await _client
-            .from('carreras')
-            .update(_aMapa(carrera))
-            .eq('id', carrera.id!)
-            .select()
-            .single();
-        return _aEntidad(data);
-      });
+    final data = await _client
+        .from('carreras')
+        .update(_aMapa(carrera))
+        .eq('id', carrera.id!)
+        .select()
+        .single();
+    return _aEntidad(data);
+  });
 
   @override
   Future<void> eliminar(int id) => _proteger(() async {
-        await _client.from('carreras').delete().eq('id', id);
-      });
+    await _client.from('carreras').delete().eq('id', id);
+  });
 
   /// Traduce los errores técnicos a Failure con mensajes para el usuario.
   Future<T> _proteger<T>(Future<T> Function() accion) async {
@@ -52,33 +52,33 @@ class SupabaseCarreraRepository implements CarreraRepository {
   }
 
   Map<String, dynamic> _aMapa(Carrera c) => {
-        'nombre': c.nombre,
-        'num_creditos': c.numCreditos,
-        'num_asignaturas': c.numAsignaturas,
-        'num_semestres': c.numSemestres,
-        'nivel_formacion': c.nivelFormacion,
-        'titulo': c.titulo,
-        'valor_semestre': c.valorSemestre,
-        'universidad': c.universidad,
-        'es_acreditada': c.esAcreditada,
-        'perfiles': c.perfiles,
-        'area_conocimiento': c.areaConocimiento,
-      };
+    'nombre': c.nombre,
+    'num_creditos': c.numCreditos,
+    'num_asignaturas': c.numAsignaturas,
+    'num_semestres': c.numSemestres,
+    'nivel_formacion': c.nivelFormacion,
+    'titulo': c.titulo,
+    'valor_semestre': c.valorSemestre,
+    'universidad': c.universidad,
+    'es_acreditada': c.esAcreditada,
+    'perfiles': c.perfiles,
+    'area_conocimiento': c.areaConocimiento,
+  };
 
   Carrera _aEntidad(Map<String, dynamic> m) => Carrera(
-        id: m['id'] as int,
-        nombre: m['nombre'] as String,
-        numCreditos: m['num_creditos'] as int,
-        numAsignaturas: m['num_asignaturas'] as int,
-        numSemestres: m['num_semestres'] as int,
-        nivelFormacion: m['nivel_formacion'] as String,
-        titulo: m['titulo'] as String,
-        valorSemestre: (m['valor_semestre'] as num).toDouble(),
-        universidad: m['universidad'] as String,
-        esAcreditada: m['es_acreditada'] as bool,
-        perfiles: m['perfiles'] as String?,
-        areaConocimiento: m['area_conocimiento'] as String,
-      );
+    id: m['id'] as int,
+    nombre: m['nombre'] as String,
+    numCreditos: m['num_creditos'] as int,
+    numAsignaturas: m['num_asignaturas'] as int,
+    numSemestres: m['num_semestres'] as int,
+    nivelFormacion: m['nivel_formacion'] as String,
+    titulo: m['titulo'] as String,
+    valorSemestre: (m['valor_semestre'] as num).toDouble(),
+    universidad: m['universidad'] as String,
+    esAcreditada: m['es_acreditada'] as bool,
+    perfiles: m['perfiles'] as String?,
+    areaConocimiento: m['area_conocimiento'] as String,
+  );
 
   String _traducir(PostgrestException e) {
     if (e.code == '23514') {

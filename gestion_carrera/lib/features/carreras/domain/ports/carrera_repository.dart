@@ -1,4 +1,4 @@
- import '../entities/carrera.dart';
+import '../entities/carrera.dart';
 
 abstract class CarreraRepository {
   Future<List<Carrera>> listar();

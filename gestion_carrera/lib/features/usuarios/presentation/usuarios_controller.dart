@@ -25,39 +25,34 @@ class UsuariosController extends ChangeNotifier {
   String? error;
 
   Future<bool> cargar() => _ejecutar(() async {
-        usuarios = await _listar();
-      });
+    usuarios = await _listar();
+  });
 
   Future<bool> crear({
     required String username,
     required String nombre,
     required String email,
     required String password,
-  }) =>
-      _ejecutar(() async {
-        await _registrar(
-          username: username,
-          nombre: nombre,
-          email: email,
-          password: password,
-        );
-        usuarios = await _listar();
-      });
+  }) => _ejecutar(() async {
+    await _registrar(
+      username: username,
+      nombre: nombre,
+      email: email,
+      password: password,
+    );
+    usuarios = await _listar();
+  });
 
   Future<bool> actualizar({
     required String id,
     required String username,
     required String nombre,
-  }) =>
-      _ejecutar(() async {
-        await _actualizar(id: id, username: username, nombre: nombre);
-        usuarios = await _listar();
-      });
+  }) => _ejecutar(() async {
+    await _actualizar(id: id, username: username, nombre: nombre);
+    usuarios = await _listar();
+  });
 
-  Future<bool> eliminar({
-    required String id,
-    required String idSesionActual,
-  }) =>
+  Future<bool> eliminar({required String id, required String idSesionActual}) =>
       _ejecutar(() async {
         await _eliminar(id: id, idSesionActual: idSesionActual);
         usuarios = await _listar();

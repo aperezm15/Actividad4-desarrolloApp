@@ -29,10 +29,12 @@ class CarrerasController extends ChangeNotifier {
     final q = filtro.trim().toLowerCase();
     if (q.isEmpty) return carreras;
     return carreras
-        .where((c) =>
-            c.nombre.toLowerCase().contains(q) ||
-            c.universidad.toLowerCase().contains(q) ||
-            c.areaConocimiento.toLowerCase().contains(q))
+        .where(
+          (c) =>
+              c.nombre.toLowerCase().contains(q) ||
+              c.universidad.toLowerCase().contains(q) ||
+              c.areaConocimiento.toLowerCase().contains(q),
+        )
         .toList();
   }
 
@@ -42,23 +44,23 @@ class CarrerasController extends ChangeNotifier {
   }
 
   Future<bool> cargar() => _ejecutar(() async {
-        carreras = await _listar();
-      });
+    carreras = await _listar();
+  });
 
   Future<bool> crear(Carrera carrera) => _ejecutar(() async {
-        await _crear(carrera);
-        carreras = await _listar();
-      });
+    await _crear(carrera);
+    carreras = await _listar();
+  });
 
   Future<bool> actualizar(Carrera carrera) => _ejecutar(() async {
-        await _actualizar(carrera);
-        carreras = await _listar();
-      });
+    await _actualizar(carrera);
+    carreras = await _listar();
+  });
 
   Future<bool> eliminar(int id) => _ejecutar(() async {
-        await _eliminar(id);
-        carreras = await _listar();
-      });
+    await _eliminar(id);
+    carreras = await _listar();
+  });
 
   void limpiarError() {
     error = null;

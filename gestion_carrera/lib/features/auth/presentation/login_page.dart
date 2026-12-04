@@ -37,8 +37,10 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 const Icon(Icons.school, size: 72),
                 const SizedBox(height: 8),
-                Text('Proyecto Carreras',
-                    style: Theme.of(context).textTheme.headlineSmall),
+                Text(
+                  'Proyecto Carreras',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
                 const SizedBox(height: 32),
                 TextField(
                   controller: _identificador,
@@ -59,9 +61,12 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 if (auth.error != null) ...[
                   const SizedBox(height: 12),
-                  Text(auth.error!,
-                      style:
-                          TextStyle(color: Theme.of(context).colorScheme.error)),
+                  Text(
+                    auth.error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                 ],
                 const SizedBox(height: 24),
                 SizedBox(
@@ -72,15 +77,18 @@ class _LoginPageState extends State<LoginPage> {
                         ? const SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2))
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : const Text('Iniciar sesión'),
                   ),
                 ),
                 TextButton(
                   onPressed: () {
                     context.read<AuthController>().limpiarError();
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (_) => const RegistroPage()));
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const RegistroPage()),
+                    );
                   },
                   child: const Text('¿No tienes cuenta? Regístrate'),
                 ),
@@ -93,8 +101,9 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _entrar() {
-    context
-        .read<AuthController>()
-        .iniciarSesion(_identificador.text, _password.text);
+    context.read<AuthController>().iniciarSesion(
+      _identificador.text,
+      _password.text,
+    );
   }
 }

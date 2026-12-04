@@ -15,9 +15,10 @@ class FakeAuthRepository implements AuthRepository {
       Usuario(id: '1', username: username, nombre: nombre, email: email);
 
   @override
-  Future<Usuario> iniciarSesion(
-          {required String identificador, required String password}) =>
-      throw UnimplementedError();
+  Future<Usuario> iniciarSesion({
+    required String identificador,
+    required String password,
+  }) => throw UnimplementedError();
 
   @override
   Future<void> cerrarSesion() => throw UnimplementedError();
@@ -31,20 +32,22 @@ void main() {
 
   test('registra con datos válidos', () async {
     final u = await caso(
-        username: 'alvaro',
-        nombre: 'Alvaro',
-        email: 'a@correo.com',
-        password: '123456');
+      username: 'alvaro',
+      nombre: 'Alvaro',
+      email: 'a@correo.com',
+      password: '123456',
+    );
     expect(u.username, 'alvaro');
   });
 
   test('rechaza contraseña corta', () {
     expect(
       () => caso(
-          username: 'alvaro',
-          nombre: 'Alvaro',
-          email: 'a@correo.com',
-          password: '123'),
+        username: 'alvaro',
+        nombre: 'Alvaro',
+        email: 'a@correo.com',
+        password: '123',
+      ),
       throwsA(isA<Failure>()),
     );
   });
@@ -52,10 +55,11 @@ void main() {
   test('rechaza correo inválido', () {
     expect(
       () => caso(
-          username: 'alvaro',
-          nombre: 'Alvaro',
-          email: 'correo-malo',
-          password: '123456'),
+        username: 'alvaro',
+        nombre: 'Alvaro',
+        email: 'correo-malo',
+        password: '123456',
+      ),
       throwsA(isA<Failure>()),
     );
   });

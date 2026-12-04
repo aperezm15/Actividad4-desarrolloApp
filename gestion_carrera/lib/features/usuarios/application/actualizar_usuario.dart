@@ -14,7 +14,8 @@ class ActualizarUsuario {
   }) async {
     if (!RegistrarUsuario.usernameRegex.hasMatch(username.trim())) {
       throw const Failure(
-          'El usuario debe tener 3-20 caracteres (letras, números o _)');
+        'El usuario debe tener 3-20 caracteres (letras, números o _)',
+      );
     }
     if (nombre.trim().isEmpty) {
       throw const Failure('El nombre es obligatorio');

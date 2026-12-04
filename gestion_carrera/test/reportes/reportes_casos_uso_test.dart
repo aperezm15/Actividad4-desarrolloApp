@@ -44,7 +44,9 @@ void main() {
   group('Reporte por valor', () {
     test('normaliza universidad vacía y usa mínimo 0 por defecto', () async {
       await GenerarReporteCarrerasPorValor(repo)(
-          universidad: '   ', valorMax: 9000000);
+        universidad: '   ',
+        valorMax: 9000000,
+      );
       expect(repo.universidad, isNull);
       expect(repo.valorMin, 0);
       expect(repo.valorMax, 9000000);
@@ -53,7 +55,9 @@ void main() {
     test('rechaza máximo menor que el mínimo', () {
       expect(
         () => GenerarReporteCarrerasPorValor(repo)(
-            valorMin: 9000000, valorMax: 1000000),
+          valorMin: 9000000,
+          valorMax: 1000000,
+        ),
         throwsA(isA<Failure>()),
       );
     });
@@ -75,7 +79,9 @@ void main() {
 
     test('pasa nivel y acreditación al repositorio', () async {
       await GenerarReporteResumenUniversidades(repo)(
-          nivel: 'Pregrado', acreditada: true);
+        nivel: 'Pregrado',
+        acreditada: true,
+      );
       expect(repo.nivel, 'Pregrado');
       expect(repo.acreditada, true);
     });

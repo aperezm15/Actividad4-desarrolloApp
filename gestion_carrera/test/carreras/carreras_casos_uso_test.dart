@@ -29,20 +29,19 @@ Carrera _carrera({
   int creditos = 170,
   String nivel = 'Pregrado',
   double valor = 4200000,
-}) =>
-    Carrera(
-      id: id,
-      nombre: 'Ingeniería de Software',
-      numCreditos: creditos,
-      numAsignaturas: 56,
-      numSemestres: 10,
-      nivelFormacion: nivel,
-      titulo: 'Ingeniero de Software',
-      valorSemestre: valor,
-      universidad: 'Universidad Caribe',
-      esAcreditada: true,
-      areaConocimiento: 'Ingeniería, arquitectura, urbanismo y afines',
-    );
+}) => Carrera(
+  id: id,
+  nombre: 'Ingeniería de Software',
+  numCreditos: creditos,
+  numAsignaturas: 56,
+  numSemestres: 10,
+  nivelFormacion: nivel,
+  titulo: 'Ingeniero de Software',
+  valorSemestre: valor,
+  universidad: 'Universidad Caribe',
+  esAcreditada: true,
+  areaConocimiento: 'Ingeniería, arquitectura, urbanismo y afines',
+);
 
 void main() {
   late FakeCarreraRepository repo;
@@ -54,23 +53,28 @@ void main() {
   });
 
   test('rechaza créditos en cero', () {
-    expect(() => CrearCarrera(repo)(_carrera(creditos: 0)),
-        throwsA(isA<Failure>()));
+    expect(
+      () => CrearCarrera(repo)(_carrera(creditos: 0)),
+      throwsA(isA<Failure>()),
+    );
   });
 
   test('rechaza nivel de formación inválido', () {
-    expect(() => CrearCarrera(repo)(_carrera(nivel: 'Bachillerato')),
-        throwsA(isA<Failure>()));
+    expect(
+      () => CrearCarrera(repo)(_carrera(nivel: 'Bachillerato')),
+      throwsA(isA<Failure>()),
+    );
   });
 
   test('rechaza valor de semestre negativo', () {
-    expect(() => CrearCarrera(repo)(_carrera(valor: -1)),
-        throwsA(isA<Failure>()));
+    expect(
+      () => CrearCarrera(repo)(_carrera(valor: -1)),
+      throwsA(isA<Failure>()),
+    );
   });
 
   test('actualizar exige identificador', () {
-    expect(() => ActualizarCarrera(repo)(_carrera()),
-        throwsA(isA<Failure>()));
+    expect(() => ActualizarCarrera(repo)(_carrera()), throwsA(isA<Failure>()));
   });
 
   test('actualiza una carrera existente', () async {

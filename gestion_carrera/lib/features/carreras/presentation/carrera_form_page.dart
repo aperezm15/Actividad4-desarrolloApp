@@ -16,19 +16,25 @@ class CarreraFormPage extends StatefulWidget {
 
 class _CarreraFormPageState extends State<CarreraFormPage> {
   late final _nombre = TextEditingController(text: widget.carrera?.nombre);
-  late final _universidad =
-      TextEditingController(text: widget.carrera?.universidad);
+  late final _universidad = TextEditingController(
+    text: widget.carrera?.universidad,
+  );
   late final _titulo = TextEditingController(text: widget.carrera?.titulo);
-  late final _area =
-      TextEditingController(text: widget.carrera?.areaConocimiento);
-  late final _creditos =
-      TextEditingController(text: widget.carrera?.numCreditos.toString());
-  late final _asignaturas =
-      TextEditingController(text: widget.carrera?.numAsignaturas.toString());
-  late final _semestres =
-      TextEditingController(text: widget.carrera?.numSemestres.toString());
+  late final _area = TextEditingController(
+    text: widget.carrera?.areaConocimiento,
+  );
+  late final _creditos = TextEditingController(
+    text: widget.carrera?.numCreditos.toString(),
+  );
+  late final _asignaturas = TextEditingController(
+    text: widget.carrera?.numAsignaturas.toString(),
+  );
+  late final _semestres = TextEditingController(
+    text: widget.carrera?.numSemestres.toString(),
+  );
   late final _valor = TextEditingController(
-      text: widget.carrera?.valorSemestre.toStringAsFixed(0));
+    text: widget.carrera?.valorSemestre.toStringAsFixed(0),
+  );
   late final _perfiles = TextEditingController(text: widget.carrera?.perfiles);
 
   late String? _nivel = widget.carrera?.nivelFormacion;
@@ -59,8 +65,9 @@ class _CarreraFormPageState extends State<CarreraFormPage> {
     final c = context.watch<CarrerasController>();
 
     return Scaffold(
-      appBar:
-          AppBar(title: Text(_editando ? 'Editar carrera' : 'Nueva carrera')),
+      appBar: AppBar(
+        title: Text(_editando ? 'Editar carrera' : 'Nueva carrera'),
+      ),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -90,8 +97,11 @@ class _CarreraFormPageState extends State<CarreraFormPage> {
                 _campo(_creditos, 'Número de créditos', numerico: true),
                 _campo(_asignaturas, 'Número de asignaturas', numerico: true),
                 _campo(_semestres, 'Número de semestres', numerico: true),
-                _campo(_valor, 'Valor del semestre (COP, sin puntos)',
-                    numerico: true),
+                _campo(
+                  _valor,
+                  'Valor del semestre (COP, sin puntos)',
+                  numerico: true,
+                ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: const Text('¿Es acreditada?'),
@@ -101,9 +111,12 @@ class _CarreraFormPageState extends State<CarreraFormPage> {
                 const SizedBox(height: 8),
                 _campo(_perfiles, 'Perfiles (opcional)', lineas: 3),
                 if (c.error != null) ...[
-                  Text(c.error!,
-                      style: TextStyle(
-                          color: Theme.of(context).colorScheme.error)),
+                  Text(
+                    c.error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                   const SizedBox(height: 12),
                 ],
                 SizedBox(
@@ -114,7 +127,8 @@ class _CarreraFormPageState extends State<CarreraFormPage> {
                         ? const SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2))
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : Text(_editando ? 'Guardar cambios' : 'Crear carrera'),
                   ),
                 ),
@@ -126,18 +140,25 @@ class _CarreraFormPageState extends State<CarreraFormPage> {
     );
   }
 
-  Widget _campo(TextEditingController c, String label,
-      {bool numerico = false, int lineas = 1}) {
+  Widget _campo(
+    TextEditingController c,
+    String label, {
+    bool numerico = false,
+    int lineas = 1,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextField(
         controller: c,
         maxLines: lineas,
         keyboardType: numerico ? TextInputType.number : null,
-        inputFormatters:
-            numerico ? [FilteringTextInputFormatter.digitsOnly] : null,
+        inputFormatters: numerico
+            ? [FilteringTextInputFormatter.digitsOnly]
+            : null,
         decoration: InputDecoration(
-            labelText: label, border: const OutlineInputBorder()),
+          labelText: label,
+          border: const OutlineInputBorder(),
+        ),
       ),
     );
   }
@@ -164,9 +185,11 @@ class _CarreraFormPageState extends State<CarreraFormPage> {
     final ok = _editando ? await c.actualizar(carrera) : await c.crear(carrera);
     if (!ok || !mounted) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(_editando ? 'Carrera actualizada' : 'Carrera creada'),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(_editando ? 'Carrera actualizada' : 'Carrera creada'),
+      ),
+    );
     Navigator.pop(context);
   }
 }

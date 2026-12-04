@@ -37,7 +37,8 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
 
     return Scaffold(
       appBar: AppBar(
-          title: Text(_editando ? 'Editar usuario' : 'Nuevo usuario')),
+        title: Text(_editando ? 'Editar usuario' : 'Nuevo usuario'),
+      ),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -61,19 +62,26 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
                     ),
                   )
                 else ...[
-                  _campo(_email, 'Correo electrónico',
-                      tipo: TextInputType.emailAddress),
+                  _campo(
+                    _email,
+                    'Correo electrónico',
+                    tipo: TextInputType.emailAddress,
+                  ),
                   _campo(_password, 'Contraseña', oculto: true),
                   const Padding(
                     padding: EdgeInsets.only(bottom: 16),
                     child: Text(
-                        'Se enviará un correo de activación al nuevo usuario.'),
+                      'Se enviará un correo de activación al nuevo usuario.',
+                    ),
                   ),
                 ],
                 if (c.error != null) ...[
-                  Text(c.error!,
-                      style: TextStyle(
-                          color: Theme.of(context).colorScheme.error)),
+                  Text(
+                    c.error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                   const SizedBox(height: 12),
                 ],
                 SizedBox(
@@ -84,7 +92,8 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
                         ? const SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2))
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : Text(_editando ? 'Guardar cambios' : 'Crear usuario'),
                   ),
                 ),
@@ -96,8 +105,12 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
     );
   }
 
-  Widget _campo(TextEditingController c, String label,
-      {bool oculto = false, TextInputType? tipo}) {
+  Widget _campo(
+    TextEditingController c,
+    String label, {
+    bool oculto = false,
+    TextInputType? tipo,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextField(
@@ -105,7 +118,9 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
         obscureText: oculto,
         keyboardType: tipo,
         decoration: InputDecoration(
-            labelText: label, border: const OutlineInputBorder()),
+          labelText: label,
+          border: const OutlineInputBorder(),
+        ),
       ),
     );
   }
@@ -135,11 +150,15 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
     }
 
     if (!ok || !mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(_editando
-          ? 'Usuario actualizado'
-          : 'Usuario creado. Se envió un correo de activación'),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          _editando
+              ? 'Usuario actualizado'
+              : 'Usuario creado. Se envió un correo de activación',
+        ),
+      ),
+    );
     Navigator.pop(context);
   }
 }

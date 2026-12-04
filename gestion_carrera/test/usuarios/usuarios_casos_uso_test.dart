@@ -16,8 +16,12 @@ class FakeUsuarioRepository implements UsuarioRepository {
     required String id,
     required String username,
     required String nombre,
-  }) async =>
-      Usuario(id: id, username: username, nombre: nombre, email: 'a@correo.com');
+  }) async => Usuario(
+    id: id,
+    username: username,
+    nombre: nombre,
+    email: 'a@correo.com',
+  );
 
   @override
   Future<void> eliminar(String id) async => eliminados.add(id);
@@ -29,7 +33,10 @@ void main() {
 
   test('actualiza con datos válidos', () async {
     final u = await ActualizarUsuario(repo)(
-        id: '1', username: 'alvaro_p', nombre: 'Alvaro Pérez');
+      id: '1',
+      username: 'alvaro_p',
+      nombre: 'Alvaro Pérez',
+    );
     expect(u.username, 'alvaro_p');
   });
 

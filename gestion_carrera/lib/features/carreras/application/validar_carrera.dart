@@ -29,6 +29,7 @@ void validarCarrera(Carrera c) {
   }
   if (c.valorSemestre < 0) {
     throw const Failure(
-        'El valor del semestre es obligatorio y no puede ser negativo');
+      'El valor del semestre es obligatorio y no puede ser negativo',
+    );
   }
 }

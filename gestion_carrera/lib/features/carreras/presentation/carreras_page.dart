@@ -31,15 +31,15 @@ class _CarrerasPageState extends State<CarrerasPage> {
   }
 
   Widget _fila(String titulo, String valor) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(titulo, style: Theme.of(context).textTheme.labelMedium),
-            Text(valor),
-          ],
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(titulo, style: Theme.of(context).textTheme.labelMedium),
+        Text(valor),
+      ],
+    ),
+  );
 
   void _verDetalle(Carrera c) {
     showDialog<void>(
@@ -60,17 +60,20 @@ class _CarrerasPageState extends State<CarrerasPage> {
               _fila('Semestres', '${c.numSemestres}'),
               _fila('Valor del semestre', formatoPesos(c.valorSemestre)),
               _fila('Acreditada', c.esAcreditada ? 'Sí' : 'No'),
-              _fila('Perfiles',
-                  (c.perfiles == null || c.perfiles!.isEmpty)
-                      ? 'Sin información'
-                      : c.perfiles!),
+              _fila(
+                'Perfiles',
+                (c.perfiles == null || c.perfiles!.isEmpty)
+                    ? 'Sin información'
+                    : c.perfiles!,
+              ),
             ],
           ),
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cerrar')),
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cerrar'),
+          ),
         ],
       ),
     );
@@ -81,15 +84,19 @@ class _CarrerasPageState extends State<CarrerasPage> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Eliminar carrera'),
-        content: Text('¿Seguro que deseas eliminar "${carrera.nombre}" '
-            'de ${carrera.universidad}? Esta acción no se puede deshacer.'),
+        content: Text(
+          '¿Seguro que deseas eliminar "${carrera.nombre}" '
+          'de ${carrera.universidad}? Esta acción no se puede deshacer.',
+        ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancelar')),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Eliminar')),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Eliminar'),
+          ),
         ],
       ),
     );
@@ -98,10 +105,13 @@ class _CarrerasPageState extends State<CarrerasPage> {
     final c = context.read<CarrerasController>();
     final ok = await c.eliminar(carrera.id!);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content:
-          Text(ok ? 'Carrera eliminada' : (c.error ?? 'No se pudo eliminar')),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok ? 'Carrera eliminada' : (c.error ?? 'No se pudo eliminar'),
+        ),
+      ),
+    );
   }
 
   @override

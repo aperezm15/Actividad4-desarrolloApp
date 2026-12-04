@@ -1,4 +1,4 @@
-/// Niveles permitidos 
+/// Niveles permitidos
 const nivelesFormacion = [
   'Técnico',
   'Tecnólogo',

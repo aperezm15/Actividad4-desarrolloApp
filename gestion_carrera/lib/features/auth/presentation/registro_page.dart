@@ -41,13 +41,19 @@ class _RegistroPageState extends State<RegistroPage> {
               children: [
                 _campo(_username, 'Usuario'),
                 _campo(_nombre, 'Nombre completo'),
-                _campo(_email, 'Correo electrónico',
-                    tipo: TextInputType.emailAddress),
+                _campo(
+                  _email,
+                  'Correo electrónico',
+                  tipo: TextInputType.emailAddress,
+                ),
                 _campo(_password, 'Contraseña', oculto: true),
                 if (auth.error != null) ...[
-                  Text(auth.error!,
-                      style:
-                          TextStyle(color: Theme.of(context).colorScheme.error)),
+                  Text(
+                    auth.error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                   const SizedBox(height: 12),
                 ],
                 SizedBox(
@@ -58,7 +64,8 @@ class _RegistroPageState extends State<RegistroPage> {
                         ? const SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2))
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : const Text('Registrarme'),
                   ),
                 ),
@@ -70,8 +77,12 @@ class _RegistroPageState extends State<RegistroPage> {
     );
   }
 
-  Widget _campo(TextEditingController c, String label,
-      {bool oculto = false, TextInputType? tipo}) {
+  Widget _campo(
+    TextEditingController c,
+    String label, {
+    bool oculto = false,
+    TextInputType? tipo,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextField(
@@ -79,18 +90,20 @@ class _RegistroPageState extends State<RegistroPage> {
         obscureText: oculto,
         keyboardType: tipo,
         decoration: InputDecoration(
-            labelText: label, border: const OutlineInputBorder()),
+          labelText: label,
+          border: const OutlineInputBorder(),
+        ),
       ),
     );
   }
 
-    Future<void> _registrar() async {
+  Future<void> _registrar() async {
     final ok = await context.read<AuthController>().registrar(
-          username: _username.text,
-          nombre: _nombre.text,
-          email: _email.text,
-          password: _password.text,
-        );
+      username: _username.text,
+      nombre: _nombre.text,
+      email: _email.text,
+      password: _password.text,
+    );
     if (!ok || !mounted) return;
 
     await showDialog<void>(
@@ -100,7 +113,8 @@ class _RegistroPageState extends State<RegistroPage> {
         icon: const Icon(Icons.mark_email_read, size: 48),
         title: const Text('Usuario registrado'),
         content: const Text(
-            'Se ha enviado un correo de activación. Revisa tu bandeja de entrada.'),
+          'Se ha enviado un correo de activación. Revisa tu bandeja de entrada.',
+        ),
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(ctx),

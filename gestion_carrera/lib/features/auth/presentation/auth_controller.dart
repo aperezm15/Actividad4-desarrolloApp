@@ -32,7 +32,9 @@ class AuthController extends ChangeNotifier {
   Future<bool> iniciarSesion(String identificador, String password) {
     return _ejecutar(() async {
       usuario = await _iniciarSesion(
-          identificador: identificador, password: password);
+        identificador: identificador,
+        password: password,
+      );
     });
   }
 

@@ -19,8 +19,7 @@ class FakeAuthRepository implements AuthRepository {
     required String nombre,
     required String email,
     required String password,
-  }) async =>
-      throw UnimplementedError();
+  }) async => throw UnimplementedError();
 
   @override
   Future<Usuario> iniciarSesion({

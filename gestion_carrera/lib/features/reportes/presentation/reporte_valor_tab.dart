@@ -32,10 +32,10 @@ class _ReporteValorTabState extends State<ReporteValorTab>
 
   void _generar() {
     context.read<ReportesController>().generarPorValor(
-          universidad: _universidad.text,
-          valorMin: double.tryParse(_min.text),
-          valorMax: double.tryParse(_max.text),
-        );
+      universidad: _universidad.text,
+      valorMin: double.tryParse(_min.text),
+      valorMax: double.tryParse(_max.text),
+    );
   }
 
   Widget _campoValor(TextEditingController c, String label) {
@@ -45,7 +45,9 @@ class _ReporteValorTabState extends State<ReporteValorTab>
         keyboardType: TextInputType.number,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         decoration: InputDecoration(
-            labelText: label, border: const OutlineInputBorder()),
+          labelText: label,
+          border: const OutlineInputBorder(),
+        ),
       ),
     );
   }
@@ -86,14 +88,17 @@ class _ReporteValorTabState extends State<ReporteValorTab>
                   ? const SizedBox(
                       height: 18,
                       width: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2))
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : const Icon(Icons.search),
               label: const Text('Generar reporte'),
             ),
             if (c.errorValor != null) ...[
               const SizedBox(height: 12),
-              Text(c.errorValor!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              Text(
+                c.errorValor!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ],
             if (c.valorGenerado) ...[
               const SizedBox(height: 24),
@@ -109,7 +114,8 @@ class _ReporteValorTabState extends State<ReporteValorTab>
                   child: ListTile(
                     isThreeLine: true,
                     leading: Icon(
-                        f.esAcreditada ? Icons.verified : Icons.school_outlined),
+                      f.esAcreditada ? Icons.verified : Icons.school_outlined,
+                    ),
                     title: Text(f.nombre),
                     subtitle: Text(
                       '${f.universidad} · ${f.nivelFormacion}\n'
