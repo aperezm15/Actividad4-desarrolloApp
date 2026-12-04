@@ -9,6 +9,7 @@ Aplicación para la gestión de carreras universitarias, desarrollada con **Flut
 | Estudiante  | Alvaro Jesús Pérez Menéndez   |
 | Carrera     | Ingeniería de Software        |
 | Asignatura  | Desarrollo de App             |
+| Tutor       | Jhon Carlos Arrieta Arrieta   |
 
 ## Funcionalidades
 
@@ -49,7 +50,7 @@ lib/
 
 ## Base de datos
 
-El esquema completo está en [`supabase/schema.sql`](supabase/schema.sql) y los datos de ejemplo en [`supabase/seed.sql`](supabase/seed.sql).
+El esquema completo está en [`supabase/schema.sql`](supabase/schema.sql)
 
 - **carreras:** id, nombre, num_creditos, num_asignaturas, num_semestres, nivel_formacion, titulo, valor_semestre, universidad, es_acreditada, perfiles, area_conocimiento.
 - **usuarios:** id, username, nombre, email. La contraseña la gestiona Supabase Auth, que la almacena cifrada en `auth.users`.
@@ -70,22 +71,16 @@ El esquema completo está en [`supabase/schema.sql`](supabase/schema.sql) y los 
 
 1. Clonar el repositorio:
    ```bash
-   git clone https://github.com/TU_USUARIO/gestion-carreras.git
-   cd gestion-carreras
+   git clone https://github.com/aperezm15/Actividad4-desarrolloApp.git
+   cd Actividad4-desarrolloApp
+   cd gestion_carrera
    ```
-2. En Supabase, ejecutar en el **SQL Editor** `supabase/schema.sql` y, opcionalmente, `supabase/seed.sql`.
-3. En Supabase, en **Authentication → Providers → Email**, dejar activada la opción **Confirm email**.
-4. Crear el archivo de variables de entorno:
+2. En Supabase, ejecutar en el **SQL Editor** `supabase/schema.sql`
+3. Crear el archivo de variables de entorno:
    ```bash
    cp .env.example .env
    ```
    En Windows (PowerShell): `copy .env.example .env`
-5. Completar el `.env` con los datos de **Project Settings → API**:
-   ```
-   SUPABASE_URL=https://xxxxxxxx.supabase.co
-   SUPABASE_ANON_KEY=tu_anon_key
-   ```
-   > La URL va sin barra final, sin `/rest/v1` y sin comillas.
 6. Instalar dependencias y ejecutar:
    ```bash
    flutter pub get
