@@ -17,6 +17,10 @@ import 'features/carreras/application/eliminar_carrera.dart';
 import 'features/carreras/application/listar_carreras.dart';
 import 'features/carreras/infrastructure/supabase_carrera_repository.dart';
 import 'features/carreras/presentation/carreras_controller.dart';
+import 'features/reportes/application/generar_reporte_carreras_por_valor.dart';
+import 'features/reportes/application/generar_reporte_resumen_universidades.dart';
+import 'features/reportes/infrastructure/supabase_reporte_repository.dart';
+import 'features/reportes/presentation/reportes_controller.dart';
 import 'features/usuarios/application/actualizar_usuario.dart';
 import 'features/usuarios/application/eliminar_usuario.dart';
 import 'features/usuarios/application/listar_usuarios.dart';
@@ -32,6 +36,7 @@ Future<void> main() async {
   final authRepo = SupabaseAuthRepository(client);
   final usuarioRepo = SupabaseUsuarioRepository(client);
   final carreraRepo = SupabaseCarreraRepository(client);
+  final reporteRepo = SupabaseReporteRepository(client);
   final registrar = RegistrarUsuario(authRepo);
 
   runApp(
@@ -59,6 +64,12 @@ Future<void> main() async {
             CrearCarrera(carreraRepo),
             ActualizarCarrera(carreraRepo),
             EliminarCarrera(carreraRepo),
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ReportesController(
+            GenerarReporteCarrerasPorValor(reporteRepo),
+            GenerarReporteResumenUniversidades(reporteRepo),
           ),
         ),
       ],

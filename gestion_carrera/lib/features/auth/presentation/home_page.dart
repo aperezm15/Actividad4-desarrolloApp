@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../reportes/presentation/reportes_page.dart';
 
 import '../../carreras/presentation/carreras_page.dart';
 import '../../usuarios/presentation/usuarios_page.dart';
@@ -60,13 +61,17 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Card(
+                Card(
                   child: ListTile(
-                    enabled: false,
-                    leading: Icon(Icons.assessment),
-                    title: Text('Reportes'),
-                    subtitle: Text('Próximamente (Fase 5)'),
+                    leading: const Icon(Icons.assessment),
+                    title: const Text('Reportes'),
+                    subtitle: const Text('Dos reportes parametrizados'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const ReportesPage()),
                   ),
+                ),
                 ),
               ],
             ),
