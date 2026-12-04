@@ -84,5 +84,5 @@ La seguridad se controla con políticas RLS (Row Level Security).
 - [x] Fase 2: dominio y autenticación
 - [x] Fase 3: CRUD de usuarios
 - [x] Fase 4: CRUD de carreras
-- [ ] Fase 5: reportes parametrizados
+- [x] Fase 5: reportes parametrizados
 - [ ] Fase 6: pruebas y entrega final
