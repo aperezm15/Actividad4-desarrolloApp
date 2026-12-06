@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
@@ -22,10 +23,13 @@ class SupabaseAuthRepository implements AuthRepository {
         email: email,
         password: password,
         data: {'username': username, 'nombre': nombre},
+        // En móvil, el enlace del correo abre la app; en web usa la Site URL
+        emailRedirectTo: kIsWeb ? null : 'io.supabase.carreras://login-callback/',
       );
       final user = res.user;
       if (user == null) throw const Failure('No se pudo crear el usuario');
 
+      // Si no hay confirmación de correo, Supabase abre sesión: la cerramos
       if (res.session != null) await _client.auth.signOut();
       return Usuario(
         id: user.id,
