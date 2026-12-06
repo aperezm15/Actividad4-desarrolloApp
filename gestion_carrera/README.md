@@ -87,6 +87,10 @@ El esquema completo está en [`supabase/schema.sql`](supabase/schema.sql)
    flutter run -d chrome
    ```
 
+## APK
+
+Se encuentra adjunto en la documentacion del proyecto.
+
 ## Pruebas
 
 ```bash
